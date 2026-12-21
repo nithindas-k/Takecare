@@ -116,6 +116,8 @@ app.use(BASE_ROUTES.CALL, callRouter);
 app.use(BASE_ROUTES.AI, aiRouter);
 app.use("/api" + BASE_ROUTES.AI, aiRouter);
 app.use(BASE_ROUTES.ASSISTANT, assistantRouter);
+// Some reverse proxies strip the /api prefix before forwarding requests.
+app.use("/assistant", assistantRouter);
 app.use("/time", timeRouter);
 app.use("/api/time", timeRouter);
 
