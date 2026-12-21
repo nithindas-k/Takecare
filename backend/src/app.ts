@@ -28,6 +28,7 @@ import contactRouter from "./routes/contact.routes";
 import callRouter from "./routers/call.router";
 import timeRouter from "./routers/time.router";
 import aiRouter from "./routers/ai.router";
+import assistantRouter from "./routers/assistant.router";
 
 
 import { errorHandler } from "./middlewares/error-handler.middleware";
@@ -114,6 +115,7 @@ app.use(BASE_ROUTES.CONTACT, contactRouter);
 app.use(BASE_ROUTES.CALL, callRouter);
 app.use(BASE_ROUTES.AI, aiRouter);
 app.use("/api" + BASE_ROUTES.AI, aiRouter);
+app.use(BASE_ROUTES.ASSISTANT, assistantRouter);
 app.use("/time", timeRouter);
 app.use("/api/time", timeRouter);
 

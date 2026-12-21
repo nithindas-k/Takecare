@@ -16,6 +16,7 @@ import { MESSAGES, HttpStatus, SCHEDULE_DEFAULTS } from "../constants/constants"
 
 import { DayOfWeek, IDoctorSchedule, IDoctorScheduleDocument } from "../types/schedule.type";
 import { IDGenerator } from "../utils/idGenerator.util";
+import { getISTDateString } from "../utils/istDate.util";
 
 import { ILoggerService } from "./interfaces/ILogger.service";
 
@@ -324,14 +325,16 @@ export class ScheduleService implements IScheduleService {
             return [];
         }
 
-        const dateStr = dateObj.toISOString().split("T")[0];
+        const dateStr = typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date.trim())
+            ? date.trim()
+            : getISTDateString(dateObj);
 
         let isBlocked = false;
         let blockedDaySlots: string[] = [];
 
         if (schedule.blockedDates) {
             for (const blocked of schedule.blockedDates) {
-                if (blocked.date.toISOString().split("T")[0] === dateStr) {
+                if (getISTDateString(new Date(blocked.date)) === dateStr) {
                     if (!blocked.slots || blocked.slots.length === 0) {
                         isBlocked = true;
                     } else {
@@ -356,7 +359,7 @@ export class ScheduleService implements IScheduleService {
         const appointmentsForDate = [];
         for (const apt of appointments.appointments) {
             const aptDate = new Date(apt.appointmentDate);
-            const isSameDate = aptDate.toISOString().split("T")[0] === dateStr;
+            const isSameDate = getISTDateString(aptDate) === dateStr;
             const validStatus = apt.status === 'pending' || apt.status === 'confirmed';
 
             if (isSameDate && validStatus) {

@@ -26,6 +26,19 @@ const getSlotKey = (slot: AvailableSlot) => {
     return slot.slotId ?? `${slot.startTime}-${slot.endTime}`;
 };
 
+const toLocalDateInputValue = (date: Date): string => {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    }).formatToParts(date);
+    const y = parts.find(p => p.type === 'year')?.value ?? '';
+    const m = parts.find(p => p.type === 'month')?.value ?? '';
+    const d = parts.find(p => p.type === 'day')?.value ?? '';
+    return `${y}-${m}-${d}`;
+};
+
 const BookingPage: React.FC = () => {
     const navigate = useNavigate();
     const { id: doctorId } = useParams<{ id: string }>();
@@ -251,8 +264,8 @@ const BookingPage: React.FC = () => {
                                     type="date"
                                     className="bg-white border border-gray-200 px-4 py-2 rounded-md text-gray-600 shadow-sm text-sm focus:outline-none focus:border-[#00A1B0] transition-colors cursor-pointer w-64 font-medium"
                                     onChange={handleDateChange}
-                                    value={startDate.toISOString().split('T')[0]}
-                                    min={new Date().toISOString().split('T')[0]}
+                                    value={toLocalDateInputValue(startDate)}
+                                    min={toLocalDateInputValue(new Date())}
                                 />
                             </div>
                         </div>

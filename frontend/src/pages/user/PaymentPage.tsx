@@ -33,6 +33,9 @@ const PaymentPage: React.FC = () => {
     const [existingAppointmentId, setExistingAppointmentId] = useState<string | null>(
         location.state?.appointmentId || sessionStorage.getItem('tempAppointmentId') || null
     );
+    const [showBuddyHint] = useState<boolean>(
+        () => Boolean(location.state?.fromBuddy) || sessionStorage.getItem('buddyPaymentHint') === '1'
+    );
 
     useEffect(() => {
         const token = localStorage.getItem('authToken');
@@ -149,6 +152,8 @@ const PaymentPage: React.FC = () => {
                         sessionStorage.setItem('appointmentId', appointmentId!);
                         sessionStorage.removeItem('bookingData');
                         sessionStorage.removeItem('tempAppointmentId');
+                        sessionStorage.removeItem('buddyPaymentHint');
+                        window.dispatchEvent(new CustomEvent('takecare:booking-paid', { detail: { appointmentId } }));
 
                         toast.success('Payment successful! Appointment booked.');
                         navigate('/booking-success');
@@ -323,6 +328,11 @@ const PaymentPage: React.FC = () => {
             </div>
 
             <div className="container mx-auto px-4 py-8 max-w-6xl">
+                {showBuddyHint && (
+                    <div className="mb-6 rounded-xl border border-[#00A1B0]/30 bg-[#e0f7fa]/60 px-4 py-3 text-sm text-[#002f33]">
+                        <span className="font-semibold">Buddy:</span> Check the details and tap Pay to complete your booking.
+                    </div>
+                )}
                 <div className="mb-6">
                     <button
                         onClick={() => navigate(-1)}

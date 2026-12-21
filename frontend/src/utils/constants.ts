@@ -210,6 +210,11 @@ export const AI_API_ROUTES = {
   MATCH_RESET: "/ai/match-reset",
 } as const;
 
+export const ASSISTANT_API_ROUTES = {
+  CHAT: "/api/assistant",
+  TTS: "/api/assistant/tts",
+} as const;
+
 
 export type UserRole = (typeof USER_ROLES)[keyof typeof USER_ROLES];
 export type HttpStatus = (typeof HTTP_STATUS)[keyof typeof HTTP_STATUS];

@@ -113,6 +113,14 @@ export const env = {
 
   get GROQ_API_KEY() {
     return process.env.GROQ_API_KEY || "";
+  },
+
+  get GEMINI_API_KEY() {
+    return process.env.GEMINI_API_KEY || "";
+  },
+
+  get SARVAM_API_KEY() {
+    return process.env.SARVAM_API_KEY || "";
   }
 };
 

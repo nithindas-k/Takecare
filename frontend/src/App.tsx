@@ -80,6 +80,7 @@ import ChatPage from "./pages/consultation/ChatPage";
 
 // Landing Page
 import LandingPage from "./pages/LandingPage";
+import VoiceTestPage from "./pages/VoiceTestPage";
 
 const NotFound: React.FC = () => (
   <div className="min-h-screen flex items-center justify-center bg-gray-100">
@@ -100,6 +101,7 @@ import { Toaster } from "./components/ui/sonner";
 import userService from "./services/userService";
 import AppointmentReminder from "./components/common/AppointmentReminder";
 import ScrollToTop from "./components/common/ScrollToTop";
+import BuddyWidget from "./components/assistant/BuddyWidget";
 
 
 const App: React.FC = () => {
@@ -147,6 +149,7 @@ const App: React.FC = () => {
       <Toaster />
 
       <AppointmentReminder />
+      <BuddyWidget />
       <Routes>
 
         {/* Public Landing Page */}
@@ -200,6 +203,7 @@ const App: React.FC = () => {
         } />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/voice-test" element={<VoiceTestPage />} />
 
         <Route path="/doctor">
 

@@ -15,6 +15,7 @@ export const BASE_ROUTES = {
     CONTACT: "/contact",
     CALL: "/call",
     AI: "/ai",
+    ASSISTANT: "/api/assistant",
 } as const;
 
 export const AI_ROUTES = {
